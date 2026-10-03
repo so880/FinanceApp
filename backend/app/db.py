@@ -48,3 +48,6 @@ def storage(companyCode, conn):
         rows,
     )
     conn.commit()
+
+    return df
+
