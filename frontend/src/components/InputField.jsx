@@ -2,7 +2,7 @@ import { useState } from "react";
 
 
 
-function InputField() {
+function InputField({ setPredictedData }) {
 
   const [companyCode, setCompanyCode] = useState("task");
 
@@ -18,7 +18,7 @@ function InputField() {
     })
     .then((response) => response.json())
     .then((data) => {
-      console.log(data);
+      setPredictedData(data);
     })
     .catch((error) => {
       console.error("Error:", error);
