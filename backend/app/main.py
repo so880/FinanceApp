@@ -1,5 +1,6 @@
 import sqlite3
 from flask import Flask, jsonify
+from flask_cors import CORS
 
 import db
 import pipeline
@@ -7,21 +8,27 @@ import pipeline
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:5173", "http://127.0.0.1:5173"])
 
-@app.route('http://localhost:5000/api/prediction/<int:companyCode>')
+@app.route('/api/prediction/<int:companyCode>')
 def prediction(companyCode):
     conn = sqlite3.connect("company_info.db")
     df = db.storage(companyCode, conn)
+    conn.close()
+
+    # グラフは、特徴量を足す前の株価の表で作る
+    chart = pipeline.make_chart_svg(companyCode, df)
+
     df, today_df = pipeline.make_features(companyCode, df)
     df, X_train, y_train, X_test, y_test, std, mean = pipeline.split_data(companyCode, df)
     w, b = pipeline.train(X_train, y_train, lr=0.1, epochs=30000)
 
-    accurancy = pipeline.predict(X_test, w, b) * 100
-    today_df = (today_df - mean) / std
-    probability = pipeline.predict(today_df, w, b)[0] * 100
+    # 正答率（%）
+    p_test = pipeline.predict(X_test, w, b)
+    pred = (p_test > 0.5).astype(int)
+    accurancy = (pred == y_test).mean() * 100
 
-    chart = pipeline.make_chart_svg(companyCode, df)
-
-    conn.close()
+    # 次の取引日に上がる確率（%）
+    x_today = (today_df[pipeline.FEATURES].values - mean) / std
+    probability = pipeline.predict(x_today, w, b)[0] * 100
 
     return jsonify({
         "accurancy": float(accurancy),

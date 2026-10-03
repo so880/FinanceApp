@@ -3,6 +3,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import talib as ta
 
+FEATURES = ["ret1", "ret5", "dev5", "dev25", "rsi14", "macd_hist", "bb_pos", "atr_rate", "vol_rate"]
+
 def make_features(companyCode, df):
     close, high, low, vol = df["Close"], df["High"], df["Low"], df["Volume"]
 
@@ -32,7 +34,6 @@ def make_features(companyCode, df):
     return df, today_df
 
 def split_data(companyCode, df):
-    FEATURES = ["ret1", "ret5", "dev5", "dev25", "rsi14", "macd_hist", "bb_pos", "atr_rate", "vol_rate"]
     split = int(len(df) * 0.8) # 2:8という分け方をしている
     train, test = df.iloc[:split], df.iloc[split:]
 

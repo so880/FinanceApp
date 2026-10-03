@@ -1,15 +1,294 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap");
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  --paper: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #141b2d;
+  --muted: #5a6478;
+  --line: #d8dee9;
+  --up: #d62839;    /* 上がる（日本の株価表示にならって赤） */
+  --down: #1d5bbf;  /* 下がる */
+
+  font-family: "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  color: var(--ink);
+  background-color: var(--paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* ---------- ページ全体 ---------- */
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.lead {
+  margin: 12px 0 0;
+  max-width: 34em;
+  color: var(--muted);
+}
+
+/* ---------- 入力 ---------- */
+
+.code-form {
+  margin-top: 36px;
+}
+
+.code-form label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.code-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.code-form input {
+  width: 11em;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.code-form input::placeholder {
+  color: #a9b1c1;
+}
+
+.code-form button {
+  padding: 12px 22px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.code-form button:hover {
+  background: #26314d;
+}
+
+.code-form button:disabled {
+  background: #8a93a6;
+  border-color: #8a93a6;
+  cursor: default;
+}
+
+.code-form input:focus-visible,
+.code-form button:focus-visible {
+  outline: 3px solid var(--down);
+  outline-offset: 2px;
+}
+
+.form-note {
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.form-note.error {
+  color: var(--up);
+}
+
+/* ---------- 結果 ---------- */
+
+.result {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.result h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.result h2 + * {
+  margin-top: 16px;
+}
+
+/* 上がる・下がるの目盛り */
+
+.scale-ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.scale-end {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.scale-end.down {
+  text-align: right;
+}
+
+.scale-word {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.scale-num {
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.scale-num small {
+  font-size: 0.4em;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-left: 2px;
+}
+
+.scale-end.up {
+  color: var(--up);
+}
+
+.scale-end.down {
+  color: var(--down);
+}
+
+.scale-track {
+  position: relative;
+  height: 14px;
+  margin-top: 14px;
+  background: var(--down);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.scale-up {
+  height: 100%;
+  background: var(--up);
+  animation: scale-grow 600ms ease-out;
+}
+
+@keyframes scale-grow {
+  from {
+    width: 50%;
+  }
+}
+
+/* 50% の位置の印 */
+.scale-mid {
+  position: relative;
+  height: 10px;
+}
+
+.scale-mid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 10px;
+  background: var(--ink);
+}
+
+.scale-mid-label {
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.accuracy {
+  margin: 28px 0 0;
+  color: var(--muted);
+}
+
+.accuracy strong {
+  margin: 0 4px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ---------- グラフ ---------- */
+
+.result h2.chart-title {
+  margin-top: 56px;
+}
+
+.chart {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 36px 16px 72px;
+  }
+
+  .page-head h1 {
+    font-size: 1.625rem;
+  }
+
+  .code-form input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scale-up {
+    animation: none;
+  }
+}
