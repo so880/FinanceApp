@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Chart from "../components/Chart";
 import InputField from "../components/InputField";
 
 export default function Home() {
@@ -52,10 +53,7 @@ export default function Home() {
           </p>
 
           <h2 className="chart-title">グラフ表示</h2>
-          <div
-            className="chart"
-            dangerouslySetInnerHTML={{ __html: predictedData.chart }}
-          />
+          <Chart chart={predictedData.chart} />
         </section>
       )}
     </main>

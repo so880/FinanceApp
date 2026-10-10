@@ -15,7 +15,7 @@ def prediction(companyCode):
     conn.close()
 
     # グラフは、特徴量を足す前の株価の表で作る
-    chart = pipeline.make_chart_svg(companyCode, df)
+    chart = pipeline.make_chart(companyCode, df)
 
     df, today_df = pipeline.make_features(companyCode, df)
     df, X_train, y_train, X_test, y_test, std, mean = pipeline.split_data(companyCode, df)

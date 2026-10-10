@@ -257,18 +257,23 @@ body {
   margin-top: 56px;
 }
 
+.chart-note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
 .chart {
+  margin-top: 12px;
   overflow-x: auto;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
 }
 
-.chart svg {
-  display: block;
-  width: 100%;
-  min-width: 640px;
-  height: auto;
+/* グラフ本体。狭い画面では横にスクロールさせる */
+.chart-plot {
+  min-width: 760px;
 }
 
 @media (max-width: 520px) {
