@@ -4,6 +4,7 @@ from flask_cors import CORS
 
 import db
 import pipeline
+import gemini_api
 
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:5173", "http://127.0.0.1:5173"])
@@ -12,6 +13,7 @@ CORS(app, origins=["http://localhost:5173", "http://127.0.0.1:5173"])
 def prediction(companyCode):
     conn = sqlite3.connect("company_info.db")
     df = db.storage(companyCode, conn)
+    news = gemini_api.Gemini_news(companyCode, conn)
     conn.close()
 
     # グラフは、特徴量を足す前の株価の表で作る
